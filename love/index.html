@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffe8ef">
-<meta name="description" content="A cute little 16-question love experience.">
+<meta name="description" content="A cute little 12-question love experience.">
 <title>Do You Love Me? 💗</title>
 <style>
 :root{font-family:ui-rounded,"Arial Rounded MT Bold",Nunito,system-ui,sans-serif;color:#201b20;background:#ffedf2;--pink:#f5a4bb;--rose:#ed769b;--green:#09a875;--red:#ed2443;--ink:#201b20;--muted:#725d67;--ease:cubic-bezier(.2,.8,.2,1)}
@@ -14,7 +14,7 @@
 .topline{position:absolute;top:22px;left:0;right:0;color:#c18b9f;font-size:11px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
 .art{width:min(100%,360px);height:250px;margin:0 auto 2px;display:grid;place-items:center}.art svg{width:100%;height:100%;overflow:visible}
 h1{font-size:clamp(29px,5vw,44px);line-height:1.12;letter-spacing:-.055em;margin:7px 0 8px;font-weight:950;color:#171418;max-width:560px}.subtitle{font-size:clamp(14px,2.2vw,18px);line-height:1.5;color:#41373d;margin:0 auto 20px;max-width:490px}
-.progress-wrap{width:min(100%,430px);margin:0 auto 19px}.progress-label{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:850;color:#9d7182;margin-bottom:8px}.progress{height:7px;border-radius:20px;background:#f8e4eb;overflow:hidden}.progress-fill{height:100%;width:6.25%;border-radius:inherit;background:linear-gradient(90deg,#f7a9c0,#e96e98);transition:width .35s var(--ease)}
+.progress-wrap{width:min(100%,430px);margin:0 auto 19px}.progress-label{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:850;color:#9d7182;margin-bottom:8px}.progress{height:7px;border-radius:20px;background:#f8e4eb;overflow:hidden}.progress-fill{height:100%;width:8.333%;border-radius:inherit;background:linear-gradient(90deg,#f7a9c0,#e96e98);transition:width .35s var(--ease)}
 .pleading{display:inline-flex;align-items:center;gap:6px;border:1px solid #f3d7e0;background:#fff5f8;color:#9a687b;border-radius:30px;padding:6px 13px;font-size:13px;font-weight:750;margin:0 auto 17px}
 .answers{width:min(100%,455px);display:flex;flex-direction:column;align-items:center;gap:11px}.answer{min-height:54px;padding:12px 22px;border-radius:18px;border:1.5px solid transparent;font-weight:900;font-size:clamp(14px,2.4vw,18px);cursor:pointer;transition:transform .18s var(--ease),box-shadow .18s,filter .18s;box-shadow:0 7px 16px #6a304016}.answer:hover{transform:translateY(-2px);filter:brightness(1.035)}.answer:active{transform:scale(.985)}.yes{width:min(100%,455px);background:var(--green);color:#fff;border-color:#087e5c;box-shadow:0 8px 22px #0ba8784a}.no{min-height:46px;padding:9px 22px;background:linear-gradient(135deg,#ff657d,#e9274b);color:#fff;border-color:#bd1b38;font-size:15px;box-shadow:0 5px 14px #e8274440;transform-origin:center;will-change:transform,opacity}.no.is-gone{display:none}.yes{transform-origin:center;will-change:transform}.back{margin-top:15px;border:0;background:transparent;color:#aa8191;font-weight:800;font-size:13px;padding:8px 14px;cursor:pointer;border-radius:10px}.back:hover:not(:disabled){color:#805268;background:#fff1f5}.back:disabled{opacity:0;pointer-events:none}
 .question-view,.result-view{width:100%;display:flex;flex-direction:column;align-items:center;animation:appear .38s var(--ease) both}.result-view[hidden],.question-view[hidden]{display:none}@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
@@ -31,7 +31,7 @@ h1{font-size:clamp(29px,5vw,44px);line-height:1.12;letter-spacing:-.055em;margin
 <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 <main class="page">
 <section class="card" aria-label="Do you love me questionnaire">
-<div class="topline">A tiny love quiz · made with ♡</div>
+<div class="topline">A tiny 12-question love quiz · made with ♡</div>
 <div class="question-view" id="questionView">
 <div class="art" aria-hidden="true">
 <svg viewBox="0 0 360 250">
@@ -65,7 +65,7 @@ h1{font-size:clamp(29px,5vw,44px);line-height:1.12;letter-spacing:-.055em;margin
 <text x="177" y="217" font-size="17" text-anchor="middle">💕</text>
 </svg>
 </div>
-<div class="progress-wrap"><div class="progress-label"><span id="questionCount">Question 1 of 16</span><span id="percent">6%</span></div><div class="progress" id="progress" role="progressbar" aria-label="Question progress" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1"><div class="progress-fill" id="progressFill"></div></div></div>
+<div class="progress-wrap"><div class="progress-label"><span id="questionCount">Question 1 of 12</span><span id="percent">6%</span></div><div class="progress" id="progress" role="progressbar" aria-label="Question progress" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1"><div class="progress-fill" id="progressFill"></div></div></div>
 <h1 id="questionText">Do you love me with all your heart? ❤️</h1>
 <p class="subtitle" id="questionSubtitle">Be completely honest… ❤️</p>
 <div class="pleading" id="pleading">🥺 Pleading level: 1</div>
@@ -106,37 +106,33 @@ h1{font-size:clamp(29px,5vw,44px);line-height:1.12;letter-spacing:-.055em;margin
 </div>
 </div>
 </section>
-<footer class="footer"><div class="footer-pill">Crafted with <span aria-label="love">💗</span> by <strong>NAGENDER</strong></div><div class="footer-meta">16 Questions　•　A little love note　•　Made for mobile & desktop</div></footer>
+<footer class="footer"><div class="footer-pill">Crafted with <span aria-label="love">💗</span> by <strong>NAGENDER</strong></div><div class="footer-meta">12 Questions　•　A little love note　•　Made for mobile & desktop</div></footer>
 </main>
 <script>
 (()=>{
 'use strict';
 const questions=[
-'When the day gets long, do you still want to tell me about it? 💗',
 'Does hearing my voice make an ordinary day feel brighter? ☀️',
 'If we could go anywhere together, would simply being together be enough? 🌷',
 'Do you ever catch yourself smiling at one of our messages? 💌',
-'Are the little things we share some of your favourite memories? ✨',
 'Can you be completely yourself around me, silly bits and all? 🫶',
-'Would you save a spot for me in your warmest, safest hug? 🧸',
-'Do our simple days together become your favourite kind of day? 🌸',
 'Is there a melody that will always remind you of us? 🎶',
 'Would you pick a quiet evening, snacks and a film with me? 🍿',
-'When life gets busy, do we still make a pretty good team? 🤝',
-'Do the small ways I care for you ever make you feel special? 💞',
-'Shall we collect a hundred more tiny, happy memories? 🎀',
-'Can you picture more laughter, adventures and silly moments ahead? 🌈',
-'Are you glad our two paths happened to cross? 🍀',
-'Would you like to keep writing this little story together? 💕'
+'Do you feel sorry for hurting me? 😭💐',
+'I wanna take care of you. Will you give me permission? 💜👹🫂',
+'Wanna make out, nanu? 😘😛💖',
+'Do you think I can handle you? 💐❤️',
+'Do you think you can stay with me? 🎀🤞😅',
+'I wanna hug you, nanu 🦚💜 So, will you be my forever? 😛🌷😘❤️🎀'
 ];
-const $=id=>document.getElementById(id),answers=Array(16).fill(null),noTaps=Array(16).fill(0);
+const $=id=>document.getElementById(id),answers=Array(12).fill(null),noTaps=Array(16).fill(0);
 let current=0,frame=0,particles=[];
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),qView=$('questionView'),rView=$('resultView'),canvas=$('confetti'),ctx=canvas.getContext('2d');
 function render(){
  qView.hidden=false;rView.hidden=true;
  $('questionText').textContent=questions[current];
- $('questionCount').textContent='Question '+(current+1)+' of 16';
- const pct=Math.round((current+1)/16*100);
+ $('questionCount').textContent='Question '+(current+1)+' of 12';
+ const pct=Math.round((current+1)/12*100);
  $('percent').textContent=pct+'%';$('progressFill').style.width=pct+'%';$('progress').setAttribute('aria-valuenow',String(current+1));
  $('backButton').disabled=current===0;
  $('yesButton').setAttribute('aria-pressed',String(answers[current]==='yes'));
@@ -150,7 +146,7 @@ function render(){
  $('yesButton').style.transform='scale('+(1+Math.min(taps,5)*.09)+')';
  $('yesButton').textContent='Yes, absolutely! ❤️';
  $('questionSubtitle').textContent=gone?'There’s only one button left now… 💗':'Take your time. Your answer is yours to choose. 💞';
- $('pleading').textContent='💗 Love-o-meter: '+(current+1)+' / 16';
+ $('pleading').textContent='💗 Love-o-meter: '+(current+1)+' / 12';
 }
 function choose(value){
  if(value==='no'){
@@ -161,7 +157,7 @@ function choose(value){
  }
  if(value!=='yes')return;
  answers[current]='yes';
- if(current===15){showResult();return}
+ if(current===11){showResult();return}
  current++;render();$('questionText').scrollIntoView({block:'nearest',behavior:reduced.matches?'auto':'smooth'});
 }
 function showResult(){
