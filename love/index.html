@@ -1,171 +1,184 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffe9ef">
-  <meta name="description" content="A tiny, sweet 16-question love story.">
-  <title>Do You Love Me? ♡</title>
-  <style>
-    :root{font-family:ui-rounded,"Nunito", "Trebuchet MS",system-ui,sans-serif;color:#573d4a;background:#fff0f4;font-synthesis:none;--pink:#f58bab;--deep:#e76f98;--ink:#573d4a;--muted:#9c7d8b;--cream:#fffdfd;--line:#f4dce5;--shadow:0 24px 70px #b85d7a1c;--ease:cubic-bezier(.2,.8,.2,1)}
-    *{box-sizing:border-box}html{min-width:320px;min-height:100%;background:#fff0f4}body{margin:0;min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 12% 15%,#fff9fb 0,transparent 34%),radial-gradient(ellipse at 90% 85%,#ffdce7 0,transparent 36%),linear-gradient(135deg,#fff0f4,#ffe5ed 55%,#fff1f5);color:var(--ink)}
-    button{font:inherit;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #b84c79;outline-offset:4px}
-    .decor{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}.float{position:absolute;color:#f1a6bd;opacity:.38;animation:float 8s ease-in-out infinite}.float:nth-child(1){left:7%;top:14%;font-size:25px}.float:nth-child(2){right:9%;top:19%;font-size:18px;animation-delay:-2s}.float:nth-child(3){left:13%;bottom:18%;font-size:19px;animation-delay:-4s}.float:nth-child(4){right:12%;bottom:13%;font-size:28px;animation-delay:-1s}.float:nth-child(5){left:48%;top:7%;font-size:14px;animation-delay:-3s}
-    @keyframes float{50%{transform:translateY(-15px) rotate(9deg)}}
-    .page{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:34px 18px}.card{width:min(100%,570px);min-height:610px;padding:clamp(25px,5vw,48px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fffdfdf2;border:1px solid #fff;border-radius:32px;box-shadow:var(--shadow),0 4px 18px #c8789212;position:relative;overflow:hidden}
-    .card:before{content:"";position:absolute;inset:10px;border:1px solid #f9e8ee;border-radius:24px;pointer-events:none}
-    .topline{position:absolute;top:29px;left:0;right:0;color:#c18b9f;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
-    .art{width:min(100%,250px);height:195px;margin:12px auto 12px;display:grid;place-items:center}.art svg{width:100%;height:100%;overflow:visible}
-    h1{font-size:clamp(27px,5vw,39px);line-height:1.16;letter-spacing:-.045em;margin:7px 0 12px;font-weight:900;color:#593d4b;max-width:440px}
-    .subtitle{font-size:15px;line-height:1.65;color:var(--muted);margin:0 auto 25px;max-width:390px}
-    .progress-wrap{width:min(100%,360px);margin:0 auto 27px}.progress-label{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:#ad8798;margin-bottom:9px}.progress{height:8px;border-radius:20px;background:#f8e8ee;overflow:hidden}.progress-fill{height:100%;width:6.25%;border-radius:inherit;background:linear-gradient(90deg,#f5a3bc,#e9789c);transition:width .35s var(--ease)}
-    .answers{width:min(100%,360px);display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{min-height:54px;padding:12px 17px;border-radius:17px;border:1px solid transparent;font-weight:900;font-size:15px;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s,background .2s}.answer:hover{transform:translateY(-2px)}.answer:active{transform:scale(.98)}.yes{background:#ef8eaa;color:white;box-shadow:0 8px 18px #e981a133}.yes:hover{background:#e9799b;box-shadow:0 10px 22px #e981a14d}.no{background:#fff2f6;color:#a66f85;border-color:#f4dce5}.no:hover{background:#ffe7ef}
-    .back{margin-top:23px;border:0;background:transparent;color:#b28a9a;font-weight:800;font-size:13px;padding:9px 14px;cursor:pointer;border-radius:10px}.back:hover{color:#8c5870;background:#fff1f5}.back:disabled{opacity:.35;cursor:default}
-    .question-view,.result-view{width:100%;display:flex;flex-direction:column;align-items:center;animation:appear .42s var(--ease) both}.result-view[hidden],.question-view[hidden]{display:none}
-    @keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-    .result-view .art{height:225px;width:min(100%,280px);margin-top:5px}.result-view h1{max-width:440px}.result-view .subtitle{margin-bottom:24px}.result-actions{width:min(100%,360px);display:grid;grid-template-columns:1fr 1fr;gap:11px}.result-actions .answer{font-size:14px}.result-actions .full{grid-column:1/-1}
-    .tiny{font-size:11px;color:#c09aaa;margin-top:24px;letter-spacing:.04em}
-    .confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-    @media(max-width:520px){.page{padding:16px 12px}.card{min-height:min(680px,calc(100svh - 32px));padding:62px 23px 34px;border-radius:26px}.card:before{inset:7px;border-radius:20px}.topline{top:22px;font-size:10px}.art{height:175px;margin:4px auto 10px}.subtitle{font-size:14px;margin-bottom:22px}.answers{gap:9px}.answer{min-height:52px;padding:11px 8px;font-size:14px}.progress-wrap{margin-bottom:23px}.result-view .art{height:195px}.result-actions{gap:9px}.tiny{margin-top:18px}}
-    @media(max-height:720px) and (min-width:521px){.card{min-height:560px;padding-top:35px;padding-bottom:30px}.art{height:160px;margin:4px auto}.result-view .art{height:180px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.float{animation:none}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffe8ef">
+<meta name="description" content="A cute little 16-question love experience.">
+<title>Do You Love Me? 💗</title>
+<style>
+:root{font-family:ui-rounded,"Arial Rounded MT Bold",Nunito,system-ui,sans-serif;color:#201b20;background:#ffedf2;--pink:#f5a4bb;--rose:#ed769b;--green:#09a875;--red:#ed2443;--ink:#201b20;--muted:#725d67;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}html,body{margin:0;min-width:320px;min-height:100%;}body{min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 44%,#fff8fa 0,#ffeff3 54%,#ffe6ed 100%);color:var(--ink)}button{font:inherit;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #7d3c59;outline-offset:4px}
+.scene{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.sticker{position:absolute;font-size:clamp(19px,3vw,32px);filter:drop-shadow(0 2px 0 #a95b6a66);opacity:.72;animation:drift 7s ease-in-out infinite}.sticker:nth-child(1){left:4%;top:32%}.sticker:nth-child(2){right:5%;top:43%;animation-delay:-2s}.sticker:nth-child(3){left:15%;bottom:8%;animation-delay:-4s}.sticker:nth-child(4){right:14%;bottom:9%;animation-delay:-1s}.sticker:nth-child(5){right:13%;top:12%;animation-delay:-3s}@keyframes drift{50%{transform:translateY(-12px) rotate(8deg)}}
+.page{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px 15px}.card{width:min(100%,670px);min-height:650px;padding:34px clamp(22px,5vw,58px) 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(255,255,255,.88);border:1px solid #fff;border-radius:32px;box-shadow:0 22px 65px #b9667b20,0 4px 18px #b9667b12;position:relative;overflow:hidden;backdrop-filter:blur(8px)}.card:before{content:"";position:absolute;inset:10px;border:1px solid #f8e5eb;border-radius:24px;pointer-events:none}
+.topline{position:absolute;top:22px;left:0;right:0;color:#c18b9f;font-size:11px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+.art{width:min(100%,360px);height:250px;margin:0 auto 2px;display:grid;place-items:center}.art svg{width:100%;height:100%;overflow:visible}
+h1{font-size:clamp(29px,5vw,44px);line-height:1.12;letter-spacing:-.055em;margin:7px 0 8px;font-weight:950;color:#171418;max-width:560px}.subtitle{font-size:clamp(14px,2.2vw,18px);line-height:1.5;color:#41373d;margin:0 auto 20px;max-width:490px}
+.progress-wrap{width:min(100%,430px);margin:0 auto 19px}.progress-label{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:850;color:#9d7182;margin-bottom:8px}.progress{height:7px;border-radius:20px;background:#f8e4eb;overflow:hidden}.progress-fill{height:100%;width:6.25%;border-radius:inherit;background:linear-gradient(90deg,#f7a9c0,#e96e98);transition:width .35s var(--ease)}
+.pleading{display:inline-flex;align-items:center;gap:6px;border:1px solid #f3d7e0;background:#fff5f8;color:#9a687b;border-radius:30px;padding:6px 13px;font-size:13px;font-weight:750;margin:0 auto 17px}
+.answers{width:min(100%,455px);display:flex;flex-direction:column;align-items:center;gap:11px}.answer{min-height:54px;padding:12px 22px;border-radius:18px;border:1.5px solid transparent;font-weight:900;font-size:clamp(14px,2.4vw,18px);cursor:pointer;transition:transform .18s var(--ease),box-shadow .18s,filter .18s;box-shadow:0 7px 16px #6a304016}.answer:hover{transform:translateY(-2px);filter:brightness(1.035)}.answer:active{transform:scale(.985)}.yes{width:min(100%,455px);background:var(--green);color:#fff;border-color:#087e5c;box-shadow:0 8px 22px #0ba8784a}.no{min-height:46px;padding:9px 22px;background:var(--red);color:#fff;border-color:#bd1b38;font-size:15px;box-shadow:0 5px 14px #e8274440}.back{margin-top:15px;border:0;background:transparent;color:#aa8191;font-weight:800;font-size:13px;padding:8px 14px;cursor:pointer;border-radius:10px}.back:hover:not(:disabled){color:#805268;background:#fff1f5}.back:disabled{opacity:0;pointer-events:none}
+.question-view,.result-view{width:100%;display:flex;flex-direction:column;align-items:center;animation:appear .38s var(--ease) both}.result-view[hidden],.question-view[hidden]{display:none}@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.result-view .art{height:260px;width:min(100%,370px);margin:0 auto 4px}.result-view h1{font-size:clamp(28px,5vw,43px)}.result-view .subtitle{margin-bottom:24px}.result-actions{width:min(100%,490px);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}.result-actions .answer{width:auto;min-height:50px;padding:11px 17px;font-size:14px}.result-actions .primary{background:linear-gradient(100deg,#ed2c59,#e51d80);border-color:#c91d58}.result-actions .secondary{background:#fff;color:#332b30;border:1px solid #eadde2;box-shadow:0 4px 12px #54203310}
+.footer{margin-top:15px;color:#987c89;font-size:12px;font-weight:750}.footer-pill{display:inline-flex;align-items:center;gap:6px;background:#fff9fb;border:1px solid #f3e2e8;padding:8px 17px;border-radius:24px;box-shadow:0 3px 12px #8e50610b}.footer-meta{margin-top:8px;font-size:10px;color:#a88e9a;letter-spacing:.025em}
+.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media(max-width:560px){.page{padding:14px 12px 12px;justify-content:center}.card{min-height:min(690px,calc(100svh - 92px));padding:48px 20px 23px;border-radius:27px}.card:before{inset:7px;border-radius:20px}.topline{top:16px;font-size:9px}.art{height:clamp(175px,27svh,220px);width:min(100%,320px)}h1{font-size:clamp(27px,7.3vw,36px)}.subtitle{font-size:14px;margin-bottom:17px}.progress-wrap{margin-bottom:16px}.pleading{margin-bottom:14px}.answer{min-height:51px}.no{min-height:44px}.result-view .art{height:clamp(180px,29svh,225px)}.result-actions{gap:8px}.result-actions .answer{padding:10px 13px;font-size:13px}.footer{margin-top:12px}.footer-meta{font-size:9px}}
+@media(max-height:700px) and (min-width:561px){.card{min-height:590px;padding-top:25px;padding-bottom:20px}.art{height:190px}.result-view .art{height:205px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.sticker{animation:none}}
+</style>
 </head>
 <body>
-  <div class="decor" aria-hidden="true"><span class="float">♡</span><span class="float">✦</span><span class="float">♡</span><span class="float">✧</span><span class="float">♥</span></div>
-  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
-  <main class="page">
-    <section class="card" aria-label="A little love questionnaire">
-      <div class="topline">A little question for you <span aria-hidden="true">♡</span></div>
-      <div class="question-view" id="questionView">
-        <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 280 205" role="img">
-            <ellipse cx="140" cy="184" rx="92" ry="11" fill="#f8e2e9"/>
-            <g transform="translate(34 20)">
-              <path d="M40 48C22 28 10 39 14 57c3 13 15 18 29 11" fill="#b97d65"/><path d="M117 48c18-20 30-9 26 9-3 13-15 18-29 11" fill="#b97d65"/>
-              <circle cx="82" cy="70" r="58" fill="#d9a18a"/><circle cx="42" cy="36" r="17" fill="#d9a18a"/><circle cx="122" cy="36" r="17" fill="#d9a18a"/><circle cx="42" cy="36" r="8" fill="#f4c7b8"/><circle cx="122" cy="36" r="8" fill="#f4c7b8"/>
-              <ellipse cx="82" cy="85" rx="30" ry="23" fill="#fff0e8"/><circle cx="64" cy="68" r="4" fill="#533b3a"/><circle cx="100" cy="68" r="4" fill="#533b3a"/><ellipse cx="82" cy="81" rx="5" ry="4" fill="#533b3a"/><path d="M75 91q7 7 14 0" fill="none" stroke="#8b5551" stroke-width="2.5" stroke-linecap="round"/><circle cx="54" cy="84" r="7" fill="#ef9b9e" opacity=".7"/><circle cx="110" cy="84" r="7" fill="#ef9b9e" opacity=".7"/>
-              <path d="M42 132q40-29 80 0l10 45H32z" fill="#e88eaa"/><path d="M62 122q20 18 40 0" fill="none" stroke="#fff1f4" stroke-width="7" stroke-linecap="round"/>
-            </g>
-            <g transform="translate(151 47)">
-              <circle cx="55" cy="54" r="43" fill="#fff"/><circle cx="25" cy="22" r="15" fill="#28232a"/><circle cx="85" cy="22" r="15" fill="#28232a"/><ellipse cx="39" cy="52" rx="10" ry="13" fill="#28232a" transform="rotate(-25 39 52)"/><ellipse cx="71" cy="52" rx="10" ry="13" fill="#28232a" transform="rotate(25 71 52)"/><ellipse cx="55" cy="70" rx="17" ry="13" fill="#fff0e8"/><ellipse cx="55" cy="65" rx="5" ry="4" fill="#29232a"/><path d="M49 75q6 5 12 0" fill="none" stroke="#8b5551" stroke-width="2" stroke-linecap="round"/><path d="M22 112q33-26 66 0l8 48H14z" fill="#8eacd0"/><path d="M42 105q13 15 26 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-            </g>
-            <path d="M139 21c-8-11-25-3-18 9l18 18 18-18c7-12-10-20-18-9" fill="#f28eaa"/>
-            <path d="M12 112l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#f5bd6c"/><path d="M250 23l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#f5bd6c"/>
-          </svg>
-        </div>
-        <div class="progress-wrap">
-          <div class="progress-label"><span id="questionCount">Question 1 of 16</span><span id="percent">6%</span></div>
-          <div class="progress" role="progressbar" aria-label="Question progress" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1" id="progress"><div class="progress-fill" id="progressFill"></div></div>
-        </div>
-        <h1 id="questionText">Do you love me with all your heart? ❤️</h1>
-        <p class="subtitle" id="questionSubtitle">Be honest… but don't forget to smile. There are no wrong answers — just choose what feels right. 💗</p>
-        <div class="answers" role="group" aria-label="Choose your answer">
-          <button class="answer yes" id="yesButton" type="button">Yes, of course! 💖</button>
-          <button class="answer no" id="noButton" type="button">No 🙈</button>
-        </div>
-        <button class="back" id="backButton" type="button" disabled>← Previous question</button>
-      </div>
-      <div class="result-view" id="resultView" hidden>
-        <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 280 225">
-            <ellipse cx="140" cy="205" rx="91" ry="10" fill="#f8e2e9"/>
-            <path d="M140 15c-11-18-39-7-29 14l29 28 29-28c10-21-18-32-29-14" fill="#ed86a5"/>
-            <g transform="translate(40 44)">
-              <circle cx="70" cy="54" r="43" fill="#d9a18a"/><circle cx="41" cy="23" r="14" fill="#d9a18a"/><circle cx="99" cy="23" r="14" fill="#d9a18a"/><ellipse cx="56" cy="54" rx="4" ry="5" fill="#533b3a"/><ellipse cx="84" cy="54" rx="4" ry="5" fill="#533b3a"/><ellipse cx="70" cy="68" rx="16" ry="11" fill="#fff0e8"/><ellipse cx="70" cy="64" rx="4" ry="3" fill="#533b3a"/><path d="M64 73q6 6 12 0" fill="none" stroke="#8b5551" stroke-width="2"/><path d="M29 117q41-32 82 0l8 42H21z" fill="#e88eaa"/>
-            </g>
-            <g transform="translate(143 59)">
-              <circle cx="47" cy="43" r="37" fill="#fff"/><circle cx="21" cy="16" r="13" fill="#28232a"/><circle cx="73" cy="16" r="13" fill="#28232a"/><ellipse cx="34" cy="42" rx="8" ry="11" fill="#28232a"/><ellipse cx="60" cy="42" rx="8" ry="11" fill="#28232a"/><ellipse cx="47" cy="58" rx="14" ry="10" fill="#fff0e8"/><ellipse cx="47" cy="54" rx="4" ry="3" fill="#29232a"/><path d="M42 63q5 5 10 0" fill="none" stroke="#8b5551" stroke-width="2"/><path d="M14 93q33-25 66 0l6 40H8z" fill="#8eacd0"/>
-            </g>
-            <g fill="#f2a0b8"><path d="M15 54c-7-10-22-2-15 9l15 15 15-15c7-11-8-19-15-9" transform="translate(12 2) scale(.7)"/><path d="M15 54c-7-10-22-2-15 9l15 15 15-15c7-11-8-19-15-9" transform="translate(229 97) scale(.55)"/></g>
-            <path d="M244 25l5 10 10 5-10 5-5 10-5-10-10-5 10-5z" fill="#f5bd6c"/><path d="M32 139l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#f5bd6c"/>
-          </svg>
-        </div>
-        <h1>That was lovely. 💕</h1>
-        <p class="subtitle" id="resultMessage">Thank you for sharing your answers with me. Here's to more giggles, warm hugs and little moments together.</p>
-        <div class="result-actions">
-          <button class="answer yes" id="confettiButton" type="button">More Confetti! 🎉</button>
-          <button class="answer no" id="replayButton" type="button">Replay ✨</button>
-          <button class="answer yes full" id="tryAnotherButton" type="button">Try Another ♡</button>
-        </div>
-      </div>
-      <div class="tiny">made with a little sprinkle of love · ♡</div>
-    </section>
-  </main>
+<div class="scene" aria-hidden="true"><span class="sticker">💗</span><span class="sticker">💞</span><span class="sticker">✨</span><span class="sticker">💘</span><span class="sticker">🌟</span></div>
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+<main class="page">
+<section class="card" aria-label="Do you love me questionnaire">
+<div class="topline">A tiny love quiz · made with ♡</div>
+<div class="question-view" id="questionView">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 360 250">
+<ellipse cx="180" cy="231" rx="116" ry="10" fill="#f6e2e9"/>
+<!-- teddy bear offering a rose -->
+<g stroke="#292025" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="105" cy="55" r="24" fill="#dba184"/><circle cx="105" cy="55" r="11" fill="#a66b58"/>
+<path d="M71 69q-9-22 8-31 16-10 29 2 16-17 34-1 13 12 7 31" fill="#dba184"/>
+<path d="M57 105q-2-54 48-58 55-5 65 48l-6 69q-7 38-51 41-51 2-60-39z" fill="#dba184"/>
+<ellipse cx="91" cy="112" rx="5" ry="7" fill="#282025" stroke="none"/><ellipse cx="135" cy="112" rx="5" ry="7" fill="#282025" stroke="none"/>
+<ellipse cx="113" cy="132" rx="18" ry="13" fill="#f9e7dc" stroke="none"/><path d="M108 129q5-6 10 0l-5 5z" fill="#38242a" stroke="none"/><path d="M108 141q5 5 10 0" fill="none"/>
+<circle cx="78" cy="137" r="10" fill="#f2a3a7" stroke="none"/><circle cx="148" cy="137" r="10" fill="#f2a3a7" stroke="none"/>
+<path d="M73 183q-22 5-26 27-2 14 14 14h87q17-4 11-20l-12-24" fill="#dba184"/>
+<path d="M149 154q19-4 28-22" fill="none"/><path d="M171 132q-8-9-1-17" fill="none"/>
+<!-- rose -->
+<path d="M171 118q-9-18 8-25 4-17 19-9 17 4 9 19-8 14-25 17" fill="#e52d45"/><path d="M185 113q-12-12 1-20 10-8 16 1 6 11-17 19" fill="#f04c5c"/><path d="M184 116l-4 31" fill="none" stroke="#428d61"/><path d="M181 133q-17-12-19 3 12 10 19-3" fill="#68a66e" stroke="#292025" stroke-width="2"/>
+<!-- panda -->
+<circle cx="257" cy="55" r="23" fill="#272329"/><circle cx="257" cy="55" r="12" fill="#fff"/>
+<path d="M218 73q-6-25 14-36 22-13 42 1 20-13 39 3 15 13 8 34" fill="#fff"/>
+<path d="M211 104q4-51 48-54 53-4 65 48l-5 65q-7 37-53 39-48 1-57-39z" fill="#fff"/>
+<ellipse cx="233" cy="111" rx="13" ry="18" fill="#282329" stroke="none"/><ellipse cx="282" cy="111" rx="13" ry="18" fill="#282329" stroke="none"/>
+<ellipse cx="233" cy="111" rx="4" ry="5" fill="#fff" stroke="none"/><ellipse cx="282" cy="111" rx="4" ry="5" fill="#fff" stroke="none"/>
+<ellipse cx="257" cy="135" rx="18" ry="14" fill="#fff0e7" stroke="none"/><path d="M251 132q6-7 12 0l-6 6z" fill="#282329" stroke="none"/><path d="M251 144q6 6 12 0" fill="none"/>
+<circle cx="220" cy="144" r="10" fill="#f2a3a7" stroke="none"/><circle cx="294" cy="144" r="10" fill="#f2a3a7" stroke="none"/>
+<path d="M226 184q-22 9-20 29 2 12 17 12h79q17-4 12-20l-15-24" fill="#fff"/>
+<path d="M222 77q10-16 22-6" fill="none"/><path d="M279 72q13-9 23 5" fill="none"/>
+</g>
+<!-- tiny crown and hearts -->
+<path d="M235 28l-3-18 14 10 12-17 12 17 14-10-3 18z" fill="#f4c84e" stroke="#292025" stroke-width="3" stroke-linejoin="round"/>
+<path d="M179 29c-8-12-25-2-16 10l16 15 16-15c9-12-8-22-16-10" fill="#ed3855" stroke="#292025" stroke-width="2"/>
+<text x="177" y="217" font-size="17" text-anchor="middle">💕</text>
+</svg>
+</div>
+<div class="progress-wrap"><div class="progress-label"><span id="questionCount">Question 1 of 16</span><span id="percent">6%</span></div><div class="progress" id="progress" role="progressbar" aria-label="Question progress" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1"><div class="progress-fill" id="progressFill"></div></div></div>
+<h1 id="questionText">Do you love me with all your heart? ❤️</h1>
+<p class="subtitle" id="questionSubtitle">Be completely honest… ❤️</p>
+<div class="pleading" id="pleading">🥺 Pleading level: 1</div>
+<div class="answers" role="group" aria-label="Choose your answer">
+<button class="answer yes" id="yesButton" type="button">Yes, with all my heart! ❤️</button>
+<button class="answer no" id="noButton" type="button">No 🙈</button>
+</div>
+<button class="back" id="backButton" type="button" disabled>← Previous question</button>
+</div>
+<div class="result-view" id="resultView" hidden>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 360 260">
+<ellipse cx="180" cy="242" rx="112" ry="9" fill="#f6e2e9"/>
+<g stroke="#292025" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<!-- hugging bear -->
+<circle cx="122" cy="63" r="22" fill="#dba184"/><circle cx="122" cy="63" r="10" fill="#a66b58"/>
+<path d="M79 92q-2-51 45-53 50-2 59 48l-7 73q-7 39-50 40-46 0-53-39z" fill="#dba184"/>
+<ellipse cx="108" cy="111" rx="5" ry="6" fill="#282025" stroke="none"/><ellipse cx="148" cy="111" rx="5" ry="6" fill="#282025" stroke="none"/><ellipse cx="128" cy="130" rx="16" ry="12" fill="#f9e7dc" stroke="none"/><path d="M124 128q4-5 8 0l-4 4z" fill="#282025" stroke="none"/><path d="M122 139q6 6 12 0" fill="none"/><circle cx="96" cy="137" r="9" fill="#f2a3a7" stroke="none"/><circle cx="160" cy="137" r="9" fill="#f2a3a7" stroke="none"/>
+<path d="M91 177q-20 13-11 39h100q10-23-12-40" fill="#e99bb2"/>
+<!-- panda -->
+<circle cx="244" cy="68" r="21" fill="#282329"/><circle cx="244" cy="68" r="10" fill="#fff"/>
+<path d="M202 96q-3-51 42-53 49-2 58 48l-6 70q-7 39-49 40-46 0-53-39z" fill="#fff"/>
+<ellipse cx="228" cy="113" rx="12" ry="16" fill="#282329" stroke="none"/><ellipse cx="267" cy="113" rx="12" ry="16" fill="#282329" stroke="none"/><ellipse cx="228" cy="112" rx="4" ry="5" fill="#fff" stroke="none"/><ellipse cx="267" cy="112" rx="4" ry="5" fill="#fff" stroke="none"/><ellipse cx="247" cy="132" rx="16" ry="12" fill="#fff0e7" stroke="none"/><path d="M243 130q4-5 8 0l-4 4z" fill="#282329" stroke="none"/><path d="M241 141q6 6 12 0" fill="none"/><circle cx="213" cy="139" r="9" fill="#f2a3a7" stroke="none"/><circle cx="280" cy="139" r="9" fill="#f2a3a7" stroke="none"/>
+<path d="M211 180q-20 12-12 36h100q10-22-12-39" fill="#9bb8dc"/>
+</g>
+<path d="M181 28l-3-18 14 10 12-17 12 17 14-10-3 18z" fill="#f4c84e" stroke="#292025" stroke-width="3" stroke-linejoin="round"/>
+<g fill="#ed3855" stroke="#292025" stroke-width="2"><path d="M180 72c-9-14-29-3-18 12l18 17 18-17c11-15-9-26-18-12"/><path d="M324 119c-6-10-21-2-13 9l13 12 13-12c8-11-7-19-13-9"/></g>
+<text x="180" y="224" text-anchor="middle" font-size="23">🥰 ❤️ ✨</text>
+</svg>
+</div>
+<div class="pleading">✨ IT'S OFFICIAL! ✨</div>
+<h1 id="resultTitle">YAYYY! YOU MADE THIS HEART SO HAPPY! 🥰❤️</h1>
+<p class="subtitle" id="resultMessage">Thank you for every honest answer. Here's to more hugs, giggles and lovely little memories together. Forever and always. 💗</p>
+<div class="result-actions">
+<button class="answer yes primary" id="confettiButton" type="button">✨ More Confetti! 🎉</button>
+<button class="answer secondary" id="tryAnotherButton" type="button">☺ Try Another</button>
+<button class="answer secondary" id="replayButton" type="button">↻ Replay</button>
+</div>
+</div>
+</section>
+<footer class="footer"><div class="footer-pill">Crafted with <span aria-label="love">💗</span> by <strong>Nagendra</strong></div><div class="footer-meta">16+ Questions　•　A little love note　•　Made for mobile & desktop</div></footer>
+</main>
 <script>
 (()=>{
-  'use strict';
-  const questions=[
-    'Do you love me with all your heart? ❤️',
-    'Do I make your heart feel a little warmer?',
-    'Is your favorite place wherever we’re together?',
-    'Do you smile when you see my name pop up?',
-    'Do our little moments mean something special to you?',
-    'Do you feel like you can be your true self with me?',
-    'Do my hugs feel a little like home?',
-    'Do you like the way we make ordinary days feel special?',
-    'Is there a song that makes you think of us?',
-    'Would you choose another cozy evening together?',
-    'Do you think we make a lovely little team?',
-    'Do you feel cared for when I’m by your side?',
-    'Would you like to make many more memories together?',
-    'Can you imagine us sharing lots of laughter in the future?',
-    'Do you feel lucky that our paths crossed?',
-    'Will you keep choosing this little love story with me? 💕'
-  ];
-  const $=id=>document.getElementById(id);
-  const answers=Array(questions.length).fill(null);
-  let current=0,confettiFrame=0,particles=[];
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const questionView=$('questionView'),resultView=$('resultView'),canvas=$('confetti'),ctx=canvas.getContext('2d');
-  function render(){
-    questionView.hidden=false;resultView.hidden=true;
-    $('questionText').textContent=questions[current];
-    $('questionCount').textContent='Question '+(current+1)+' of 16';
-    const pct=Math.round((current+1)/16*100);
-    $('percent').textContent=pct+'%';$('progressFill').style.width=pct+'%';
-    $('progress').setAttribute('aria-valuenow',String(current+1));
-    $('backButton').disabled=current===0;\n    $('yesButton').setAttribute('aria-pressed',String(answers[current]==='yes'));\n    $('noButton').setAttribute('aria-pressed',String(answers[current]==='no'));
-    $('yesButton').textContent=answers[current]==='yes'?'Yes, of course! 💖 ✓':'Yes, of course! 💖';
-    $('noButton').textContent=answers[current]==='no'?'No 🙈 ✓':'No 🙈';
-  }
-  function answer(value){
-    answers[current]=value;
-    if(current===questions.length-1){showResult();return}
-    current++;render();$('questionText').focus?.();
-  }
-  function showResult(){
-    questionView.hidden=true;resultView.hidden=false;
-    const yesCount=answers.filter(x=>x==='yes').length;
-    $('resultMessage').textContent=yesCount===16
-      ?'A heart full of yeses! Thank you for sharing these sweet answers. Here’s to more giggles, warm hugs and little moments together. 💗'
-      : 'Thank you for sharing your honest answers with me. Every answer is welcome here — here’s to kindness, laughter and lovely little moments. 💗';
-    burst();$('confettiButton').focus();
-  }
-  $('yesButton').addEventListener('click',()=>answer('yes'));
-  $('noButton').addEventListener('click',()=>answer('no'));
-  $('backButton').addEventListener('click',()=>{if(current>0){current--;render();$('backButton').focus()}});
-  function reset(){answers.fill(null);current=0;render();resultView.hidden=true;questionView.hidden=false;$('yesButton').focus()}
-  $('tryAnotherButton').addEventListener('click',reset);
-  $('replayButton').addEventListener('click',()=>{burst();$('confettiButton').focus()});
-  $('confettiButton').addEventListener('click',()=>burst());
-  function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
-  window.addEventListener('resize',resize);resize();
-  function burst(){
-    if(reduced.matches)return;
-    const palette=['#ef8eaa','#f7b8c9','#f4c46f','#c9a6d8','#f6dce5','#e77d9e'];
-    const count=90;
-    for(let i=0;i<count;i++)particles.push({x:innerWidth*.5+(Math.random()-.5)*innerWidth*.45,y:innerHeight*.24+(Math.random()-.5)*65,vx:(Math.random()-.5)*7,vy:Math.random()*-5-2,g:.12+Math.random()*.08,size:4+Math.random()*5,angle:Math.random()*6.28,spin:(Math.random()-.5)*.18,color:palette[Math.floor(Math.random()*palette.length)],life:95+Math.random()*35});
-    if(!confettiFrame)animate();
-  }
-  function animate(){
-    ctx.clearRect(0,0,innerWidth,innerHeight);
-    particles=particles.filter(p=>p.life>0);
-    for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.angle+=p.spin;p.life--;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.globalAlpha=Math.min(1,p.life/22);ctx.fillStyle=p.color;ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.62);ctx.restore()}
-    if(particles.length)confettiFrame=requestAnimationFrame(animate);else{cancelAnimationFrame(confettiFrame);confettiFrame=0;ctx.clearRect(0,0,innerWidth,innerHeight)}
-  }
-  reduced.addEventListener?.('change',e=>{if(e.matches){particles=[];cancelAnimationFrame(confettiFrame);confettiFrame=0;ctx.clearRect(0,0,innerWidth,innerHeight)}});
-  render();
+'use strict';
+const questions=[
+'Do you love me with all your heart? ❤️',
+'Do I make your heart feel a little warmer? 🥰',
+'Is your favorite place wherever we’re together? 🏡',
+'Do you smile when you see my name pop up? 💌',
+'Do our little moments mean something special to you? ✨',
+'Do you feel like you can be your true self with me? 💗',
+'Do my hugs feel a little like home? 🤗',
+'Do you like the way we make ordinary days feel special? 🌷',
+'Is there a song that makes you think of us? 🎶',
+'Would you choose another cozy evening together? ☕',
+'Do you think we make a lovely little team? 🧸',
+'Do you feel cared for when I’m by your side? 💞',
+'Would you like to make many more memories together? 📸',
+'Can you imagine us sharing lots of laughter in the future? 😄',
+'Do you feel lucky that our paths crossed? 🍀',
+'Will you keep choosing this little love story with me? 💕'
+];
+const $=id=>document.getElementById(id),answers=Array(16).fill(null);
+let current=0,frame=0,particles=[];
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),qView=$('questionView'),rView=$('resultView'),canvas=$('confetti'),ctx=canvas.getContext('2d');
+function render(){
+ qView.hidden=false;rView.hidden=true;
+ $('questionText').textContent=questions[current];
+ $('questionCount').textContent='Question '+(current+1)+' of 16';
+ const pct=Math.round((current+1)/16*100);
+ $('percent').textContent=pct+'%';$('progressFill').style.width=pct+'%';$('progress').setAttribute('aria-valuenow',String(current+1));
+ $('backButton').disabled=current===0;
+ $('yesButton').setAttribute('aria-pressed',String(answers[current]==='yes'));
+ $('noButton').setAttribute('aria-pressed',String(answers[current]==='no'));
+ $('yesButton').textContent=answers[current]==='yes'?'Yes, with all my heart! ❤️ ✓':'Yes, with all my heart! ❤️';
+ $('noButton').textContent=answers[current]==='no'?'No 🙈 ✓':'No 🙈';
+ $('pleading').textContent='🥺 Pleading level: '+(current+1);
+}
+function choose(value){
+ answers[current]=value;
+ if(current===15){showResult();return}
+ current++;render();$('questionText').scrollIntoView({block:'nearest',behavior:reduced.matches?'auto':'smooth'});
+}
+function showResult(){
+ qView.hidden=true;rView.hidden=false;
+ const yes=answers.filter(a=>a==='yes').length;
+ $('resultTitle').textContent=yes===16?'YAYYY! I LOVE YOU SO MUCH TOO! 🥰❤️':'YAYYY! THANK YOU FOR SHARING YOUR HEART! 🥰❤️';
+ $('resultMessage').textContent=yes===16?'You just made my whole heart flutter! Forever and always. 💗':'Every honest answer matters. Thank you for sharing this little moment with me. Here’s to kindness, smiles and lovely memories. 💗';
+ burst();$('confettiButton').focus();
+}
+$('yesButton').addEventListener('click',()=>choose('yes'));
+$('noButton').addEventListener('click',()=>choose('no'));
+$('backButton').addEventListener('click',()=>{if(current>0){current--;render();$('backButton').focus()}});
+function reset(){answers.fill(null);current=0;render();rView.hidden=true;qView.hidden=false;$('yesButton').focus()}
+$('tryAnotherButton').addEventListener('click',reset);
+$('replayButton').addEventListener('click',()=>{burst();$('confettiButton').focus()});
+$('confettiButton').addEventListener('click',burst);
+function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',resize);resize();
+function burst(){
+ if(reduced.matches)return;
+ const colors=['#ef3861','#f7a8c0','#f4c653','#b8a0dc','#ffdae6','#08a875','#ff7e9c'];
+ for(let i=0;i<100;i++)particles.push({x:innerWidth*.5+(Math.random()-.5)*innerWidth*.65,y:innerHeight*.2+(Math.random()-.5)*75,vx:(Math.random()-.5)*7,vy:-Math.random()*6-1,g:.12+Math.random()*.09,size:4+Math.random()*6,angle:Math.random()*6.28,spin:(Math.random()-.5)*.2,color:colors[Math.floor(Math.random()*colors.length)],life:90+Math.random()*45,shape:Math.random()>.5?'heart':'rect'});
+ if(!frame)animate();
+}
+function animate(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life>0);
+ for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.angle+=p.spin;p.life--;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.globalAlpha=Math.min(1,p.life/24);ctx.fillStyle=p.color;if(p.shape==='heart'){ctx.font=p.size*2+'px sans-serif';ctx.fillText('♥',-p.size/2,p.size/2)}else ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.65);ctx.restore()}
+ if(particles.length)frame=requestAnimationFrame(animate);else{cancelAnimationFrame(frame);frame=0;ctx.clearRect(0,0,innerWidth,innerHeight)}
+}
+reduced.addEventListener?.('change',e=>{if(e.matches){particles=[];cancelAnimationFrame(frame);frame=0;ctx.clearRect(0,0,innerWidth,innerHeight)}});
+render();
 })();
 </script>
 </body>
