@@ -70,8 +70,8 @@ h1{font-size:clamp(29px,5vw,44px);line-height:1.12;letter-spacing:-.055em;margin
 <p class="subtitle" id="questionSubtitle">Be completely honest… ❤️</p>
 <div class="pleading" id="pleading">🥺 Pleading level: 1</div>
 <div class="answers" role="group" aria-label="Choose your answer">
-<button class="answer yes" id="yesButton" type="button">Yes, with all my heart! ❤️</button>
-<button class="answer no" id="noButton" type="button">No 🙈</button>
+<button class="answer yes" id="yesButton" data-answer="yes" type="button">Yes, with all my heart! ❤️</button>
+<button class="answer no" id="noButton" data-answer="no" type="button">No 🙈</button>
 </div>
 <button class="back" id="backButton" type="button" disabled>← Previous question</button>
 </div>
@@ -146,6 +146,7 @@ function render(){
  $('pleading').textContent='🥺 Pleading level: '+(current+1);
 }
 function choose(value){
+ if(value!=="yes"&&value!=="no")return;
  answers[current]=value;
  if(current===15){showResult();return}
  current++;render();$('questionText').scrollIntoView({block:'nearest',behavior:reduced.matches?'auto':'smooth'});
@@ -157,8 +158,13 @@ function showResult(){
  $('resultMessage').textContent=yes===16?'You just made my whole heart flutter! Forever and always. 💗':'Every honest answer matters. Thank you for sharing this little moment with me. Here’s to kindness, smiles and lovely memories. 💗';
  burst();$('confettiButton').focus();
 }
-$('yesButton').addEventListener('click',()=>choose('yes'));
-$('noButton').addEventListener('click',()=>choose('no'));
+// Delegate both answers through one handler so touch, mouse and keyboard use the same path.
+$('questionView').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-answer]');
+ if(!button||button.disabled)return;
+ event.preventDefault();
+ choose(button.dataset.answer);
+});
 $('backButton').addEventListener('click',()=>{if(current>0){current--;render();$('backButton').focus()}});
 function reset(){answers.fill(null);current=0;render();rView.hidden=true;qView.hidden=false;$('yesButton').focus()}
 $('tryAnotherButton').addEventListener('click',reset);
