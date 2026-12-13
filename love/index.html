@@ -59,7 +59,7 @@
           <div class="progress" role="progressbar" aria-label="Question progress" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1" id="progress"><div class="progress-fill" id="progressFill"></div></div>
         </div>
         <h1 id="questionText">Do you love me with all your heart? ❤️</h1>
-        <p class="subtitle" id="questionSubtitle">Be honest… but don't forget to smile. A tiny answer from you means a lot. 💗</p>
+        <p class="subtitle" id="questionSubtitle">Be honest… but don't forget to smile. There are no wrong answers — just choose what feels right. 💗</p>
         <div class="answers" role="group" aria-label="Choose your answer">
           <button class="answer yes" id="yesButton" type="button">Yes, of course! 💖</button>
           <button class="answer no" id="noButton" type="button">No 🙈</button>
@@ -125,7 +125,7 @@
     const pct=Math.round((current+1)/16*100);
     $('percent').textContent=pct+'%';$('progressFill').style.width=pct+'%';
     $('progress').setAttribute('aria-valuenow',String(current+1));
-    $('backButton').disabled=current===0;
+    $('backButton').disabled=current===0;\n    $('yesButton').setAttribute('aria-pressed',String(answers[current]==='yes'));\n    $('noButton').setAttribute('aria-pressed',String(answers[current]==='no'));
     $('yesButton').textContent=answers[current]==='yes'?'Yes, of course! 💖 ✓':'Yes, of course! 💖';
     $('noButton').textContent=answers[current]==='no'?'No 🙈 ✓':'No 🙈';
   }
