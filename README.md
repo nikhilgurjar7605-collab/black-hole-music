@@ -30,6 +30,10 @@ A separate interactive romantic museum experience has been added without changin
 - Visitors can upload their own photos and personalize names, opening text, letter and relationship date in the browser.
 - The uploaded photos and edits are local to that browser session; this static route does not upload personal media to a server.
 
+## Do You Love Me? experience
+
+A separate, mobile-friendly 16-question romantic experience is available at `/love/` (source: `love/index.html`). It includes original inline bear-and-panda-inspired illustrations, a progress bar, accessible Yes/No choices, back navigation that preserves answers, a celebratory result, confetti, replay and reset controls. It uses plain HTML, CSS and JavaScript with no added dependencies or external artwork. The existing music player and museum route remain separate and unchanged.
+
 ## Customizing
 
 Edit the `tracks` array near the bottom of `index.html` to change track titles, artists, cover artwork and audio URLs. The museum route's default names and copy are in `s/s50jAl/index.html`.
