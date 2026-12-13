@@ -16,7 +16,7 @@
 h1{font-size:clamp(29px,5vw,44px);line-height:1.12;letter-spacing:-.055em;margin:7px 0 8px;font-weight:950;color:#171418;max-width:560px}.subtitle{font-size:clamp(14px,2.2vw,18px);line-height:1.5;color:#41373d;margin:0 auto 20px;max-width:490px}
 .progress-wrap{width:min(100%,430px);margin:0 auto 19px}.progress-label{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:850;color:#9d7182;margin-bottom:8px}.progress{height:7px;border-radius:20px;background:#f8e4eb;overflow:hidden}.progress-fill{height:100%;width:6.25%;border-radius:inherit;background:linear-gradient(90deg,#f7a9c0,#e96e98);transition:width .35s var(--ease)}
 .pleading{display:inline-flex;align-items:center;gap:6px;border:1px solid #f3d7e0;background:#fff5f8;color:#9a687b;border-radius:30px;padding:6px 13px;font-size:13px;font-weight:750;margin:0 auto 17px}
-.answers{width:min(100%,455px);display:flex;flex-direction:column;align-items:center;gap:11px}.answer{min-height:54px;padding:12px 22px;border-radius:18px;border:1.5px solid transparent;font-weight:900;font-size:clamp(14px,2.4vw,18px);cursor:pointer;transition:transform .18s var(--ease),box-shadow .18s,filter .18s;box-shadow:0 7px 16px #6a304016}.answer:hover{transform:translateY(-2px);filter:brightness(1.035)}.answer:active{transform:scale(.985)}.yes{width:min(100%,455px);background:var(--green);color:#fff;border-color:#087e5c;box-shadow:0 8px 22px #0ba8784a}.no{min-height:46px;padding:9px 22px;background:var(--red);color:#fff;border-color:#bd1b38;font-size:15px;box-shadow:0 5px 14px #e8274440}.back{margin-top:15px;border:0;background:transparent;color:#aa8191;font-weight:800;font-size:13px;padding:8px 14px;cursor:pointer;border-radius:10px}.back:hover:not(:disabled){color:#805268;background:#fff1f5}.back:disabled{opacity:0;pointer-events:none}
+.answers{width:min(100%,455px);display:flex;flex-direction:column;align-items:center;gap:11px}.answer{min-height:54px;padding:12px 22px;border-radius:18px;border:1.5px solid transparent;font-weight:900;font-size:clamp(14px,2.4vw,18px);cursor:pointer;transition:transform .18s var(--ease),box-shadow .18s,filter .18s;box-shadow:0 7px 16px #6a304016}.answer:hover{transform:translateY(-2px);filter:brightness(1.035)}.answer:active{transform:scale(.985)}.yes{width:min(100%,455px);background:var(--green);color:#fff;border-color:#087e5c;box-shadow:0 8px 22px #0ba8784a}.no{min-height:46px;padding:9px 22px;background:linear-gradient(135deg,#ff657d,#e9274b);color:#fff;border-color:#bd1b38;font-size:15px;box-shadow:0 5px 14px #e8274440;transform-origin:center;will-change:transform,opacity}.no.is-gone{display:none}.yes{transform-origin:center;will-change:transform}.back{margin-top:15px;border:0;background:transparent;color:#aa8191;font-weight:800;font-size:13px;padding:8px 14px;cursor:pointer;border-radius:10px}.back:hover:not(:disabled){color:#805268;background:#fff1f5}.back:disabled{opacity:0;pointer-events:none}
 .question-view,.result-view{width:100%;display:flex;flex-direction:column;align-items:center;animation:appear .38s var(--ease) both}.result-view[hidden],.question-view[hidden]{display:none}@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 .result-view .art{height:260px;width:min(100%,370px);margin:0 auto 4px}.result-view h1{font-size:clamp(28px,5vw,43px)}.result-view .subtitle{margin-bottom:24px}.result-actions{width:min(100%,490px);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}.result-actions .answer{width:auto;min-height:50px;padding:11px 17px;font-size:14px}.result-actions .primary{background:linear-gradient(100deg,#ed2c59,#e51d80);border-color:#c91d58}.result-actions .secondary{background:#fff;color:#332b30;border:1px solid #eadde2;box-shadow:0 4px 12px #54203310}
 .footer{margin-top:15px;color:#987c89;font-size:12px;font-weight:750}.footer-pill{display:inline-flex;align-items:center;gap:6px;background:#fff9fb;border:1px solid #f3e2e8;padding:8px 17px;border-radius:24px;box-shadow:0 3px 12px #8e50610b}.footer-meta{margin-top:8px;font-size:10px;color:#a88e9a;letter-spacing:.025em}
@@ -102,7 +102,7 @@ h1{font-size:clamp(29px,5vw,44px);line-height:1.12;letter-spacing:-.055em;margin
 <div class="result-actions">
 <button class="answer yes primary" id="confettiButton" type="button">✨ More Confetti! 🎉</button>
 <button class="answer secondary" id="tryAnotherButton" type="button">☺ Try Another</button>
-<button class="answer secondary" id="replayButton" type="button">↻ Replay</button>
+
 </div>
 </div>
 </section>
@@ -112,24 +112,24 @@ h1{font-size:clamp(29px,5vw,44px);line-height:1.12;letter-spacing:-.055em;margin
 (()=>{
 'use strict';
 const questions=[
-'Do you love me with all your heart? ❤️',
-'Do I make your heart feel a little warmer? 🥰',
-'Is your favorite place wherever we’re together? 🏡',
-'Do you smile when you see my name pop up? 💌',
-'Do our little moments mean something special to you? ✨',
-'Do you feel like you can be your true self with me? 💗',
-'Do my hugs feel a little like home? 🤗',
-'Do you like the way we make ordinary days feel special? 🌷',
-'Is there a song that makes you think of us? 🎶',
-'Would you choose another cozy evening together? ☕',
-'Do you think we make a lovely little team? 🧸',
-'Do you feel cared for when I’m by your side? 💞',
-'Would you like to make many more memories together? 📸',
-'Can you imagine us sharing lots of laughter in the future? 😄',
-'Do you feel lucky that our paths crossed? 🍀',
-'Will you keep choosing this little love story with me? 💕'
+'When the day gets long, do you still want to tell me about it? 💗',
+'Does hearing my voice make an ordinary day feel brighter? ☀️',
+'If we could go anywhere together, would simply being together be enough? 🌷',
+'Do you ever catch yourself smiling at one of our messages? 💌',
+'Are the little things we share some of your favourite memories? ✨',
+'Can you be completely yourself around me, silly bits and all? 🫶',
+'Would you save a spot for me in your warmest, safest hug? 🧸',
+'Do our simple days together become your favourite kind of day? 🌸',
+'Is there a melody that will always remind you of us? 🎶',
+'Would you pick a quiet evening, snacks and a film with me? 🍿',
+'When life gets busy, do we still make a pretty good team? 🤝',
+'Do the small ways I care for you ever make you feel special? 💞',
+'Shall we collect a hundred more tiny, happy memories? 🎀',
+'Can you picture more laughter, adventures and silly moments ahead? 🌈',
+'Are you glad our two paths happened to cross? 🍀',
+'Would you like to keep writing this little story together? 💕'
 ];
-const $=id=>document.getElementById(id),answers=Array(16).fill(null);
+const $=id=>document.getElementById(id),answers=Array(16).fill(null),noTaps=Array(16).fill(0);
 let current=0,frame=0,particles=[];
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),qView=$('questionView'),rView=$('resultView'),canvas=$('confetti'),ctx=canvas.getContext('2d');
 function render(){
@@ -140,35 +140,49 @@ function render(){
  $('percent').textContent=pct+'%';$('progressFill').style.width=pct+'%';$('progress').setAttribute('aria-valuenow',String(current+1));
  $('backButton').disabled=current===0;
  $('yesButton').setAttribute('aria-pressed',String(answers[current]==='yes'));
- $('noButton').setAttribute('aria-pressed',String(answers[current]==='no'));
+ $('noButton').setAttribute('aria-pressed','false');
+ const taps=noTaps[current],gone=taps>=5;
+ $('noButton').classList.toggle('is-gone',gone);
+ $('noButton').style.transform='scale('+(Math.max(.16,1-taps*.17))+')';
+ $('noButton').style.opacity=String(Math.max(0,1-taps*.2));
+ $('noButton').setAttribute('aria-hidden',String(gone));
+ $('noButton').tabIndex=gone?-1:0;
+ $('yesButton').style.transform='scale('+(1+Math.min(taps,5)*.09)+')';
+ $('yesButton').textContent='Yes, absolutely! ❤️';
+ $('questionSubtitle').textContent=gone?'There’s only one button left now… 💗':'Take your time. Your answer is yours to choose. 💞';
  $('yesButton').textContent=answers[current]==='yes'?'Yes, with all my heart! ❤️ ✓':'Yes, with all my heart! ❤️';
  $('noButton').textContent=answers[current]==='no'?'No 🙈 ✓':'No 🙈';
  $('pleading').textContent='🥺 Pleading level: '+(current+1);
 }
 function choose(value){
- if(value!=="yes"&&value!=="no")return;
- answers[current]=value;
+ if(value==='no'){
+  noTaps[current]=Math.min(5,noTaps[current]+1);
+  render();
+  if(noTaps[current]===5)$('yesButton').focus();
+  return;
+ }
+ if(value!=='yes')return;
+ answers[current]='yes';
  if(current===15){showResult();return}
  current++;render();$('questionText').scrollIntoView({block:'nearest',behavior:reduced.matches?'auto':'smooth'});
 }
 function showResult(){
  qView.hidden=true;rView.hidden=false;
  const yes=answers.filter(a=>a==='yes').length;
- $('resultTitle').textContent=yes===16?'YAYYY! I LOVE YOU SO MUCH TOO! 🥰❤️':'YAYYY! THANK YOU FOR SHARING YOUR HEART! 🥰❤️';
- $('resultMessage').textContent=yes===16?'You just made my whole heart flutter! Forever and always. 💗':'Every honest answer matters. Thank you for sharing this little moment with me. Here’s to kindness, smiles and lovely memories. 💗';
+ $('resultTitle').textContent='YOU SAID YES! MY HEART IS SO HAPPY! 🥰❤️';
+ $('resultMessage').textContent='Thank you for choosing this little love story. Here’s to more hugs, laughter, tiny adventures and beautiful memories together. 💗';
  burst();$('confettiButton').focus();
 }
 // Delegate both answers through one handler so touch, mouse and keyboard use the same path.
 $('questionView').addEventListener('click',event=>{
  const button=event.target.closest('button[data-answer]');
- if(!button||button.disabled)return;
+ if(!button||button.disabled||button.classList.contains('is-gone'))return;
  event.preventDefault();
  choose(button.dataset.answer);
 });
 $('backButton').addEventListener('click',()=>{if(current>0){current--;render();$('backButton').focus()}});
-function reset(){answers.fill(null);current=0;render();rView.hidden=true;qView.hidden=false;$('yesButton').focus()}
+function reset(){answers.fill(null);noTaps.fill(0);current=0;render();rView.hidden=true;qView.hidden=false;$('yesButton').focus()}
 $('tryAnotherButton').addEventListener('click',reset);
-$('replayButton').addEventListener('click',()=>{burst();$('confettiButton').focus()});
 $('confettiButton').addEventListener('click',burst);
 function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
 addEventListener('resize',resize);resize();
