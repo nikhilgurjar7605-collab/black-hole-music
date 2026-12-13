@@ -150,9 +150,7 @@ function render(){
  $('yesButton').style.transform='scale('+(1+Math.min(taps,5)*.09)+')';
  $('yesButton').textContent='Yes, absolutely! ❤️';
  $('questionSubtitle').textContent=gone?'There’s only one button left now… 💗':'Take your time. Your answer is yours to choose. 💞';
- $('yesButton').textContent=answers[current]==='yes'?'Yes, with all my heart! ❤️ ✓':'Yes, with all my heart! ❤️';
- $('noButton').textContent=answers[current]==='no'?'No 🙈 ✓':'No 🙈';
- $('pleading').textContent='🥺 Pleading level: '+(current+1);
+ $('pleading').textContent='💗 Love-o-meter: '+(current+1)+' / 16';
 }
 function choose(value){
  if(value==='no'){
@@ -168,7 +166,6 @@ function choose(value){
 }
 function showResult(){
  qView.hidden=true;rView.hidden=false;
- const yes=answers.filter(a=>a==='yes').length;
  $('resultTitle').textContent='YOU SAID YES! MY HEART IS SO HAPPY! 🥰❤️';
  $('resultMessage').textContent='Thank you for choosing this little love story. Here’s to more hugs, laughter, tiny adventures and beautiful memories together. 💗';
  burst();$('confettiButton').focus();
